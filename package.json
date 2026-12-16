@@ -5,6 +5,8 @@
   "description": "Talon Sortie — a vertical shoot 'em up that runs in the browser with no build step.",
   "scripts": {
     "start": "npx --yes serve . -l 8734",
-    "check": "node scripts/check-content.mjs"
+    "check": "node scripts/check-content.mjs",
+    "build:ipfs": "node scripts/build-ipfs.mjs",
+    "test:ipfs": "node scripts/verify-ipfs.mjs"
   }
 }

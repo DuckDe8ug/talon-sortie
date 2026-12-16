@@ -2,11 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <!-- ipfs-gateway-slash: path gateways (ipfs.io/ipfs/<CID>) may serve the site
+       without a trailing slash, and relative links would then resolve one level
+       up (/ipfs/css/...). The stylesheet and the entry module are written from
+       script with a corrected prefix, so the preload scanner never requests
+       them from the wrong place. Everywhere else the prefix is just "". -->
+  <script>
+    (function () {
+      var path = location.pathname;
+      var prefix = /\/(ipfs|ipns)\/[^/]+$/.test(path) ? path + '/' : '';
+      document.write('<link rel="stylesheet" href="' + prefix + 'css/style.css">');
+      document.write('<script type="module" src="' + prefix + 'js/main.js"><\/script>');
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Talon Sortie</title>
   <meta name="description" content="Talon Sortie — a vertical shoot 'em up. Twenty sectors, a hangar, and a shield that fails before you do." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23f0a202' d='M8 1 L10.2 6.2 L15.5 6.6 L11.4 10 L12.7 15 L8 12.2 L3.3 15 L4.6 10 L0.5 6.6 L5.8 6.2 Z'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div id="stage">
@@ -69,6 +81,5 @@
     <p id="live" class="sr-only" aria-live="polite"></p>
   </div>
   <noscript>Talon Sortie needs JavaScript. There is no build step — serve this folder and open it.</noscript>
-  <script type="module" src="js/main.js"></script>
 </body>
 </html>

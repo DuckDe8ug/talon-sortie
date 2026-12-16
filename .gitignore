@@ -3,3 +3,9 @@ node_modules
 playwright-report/
 test-results/
 *.log
+
+# IPFS build outputs
+ipfs-dist/
+ipfs-dist.car
+talon-sortie-ipfs.zip
+ipfs-build.json
