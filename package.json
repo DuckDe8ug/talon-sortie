@@ -1,0 +1,10 @@
+{
+  "name": "talon-sortie",
+  "private": true,
+  "type": "module",
+  "description": "Talon Sortie — a vertical shoot 'em up that runs in the browser with no build step.",
+  "scripts": {
+    "start": "npx --yes serve . -l 8734",
+    "check": "node scripts/check-content.mjs"
+  }
+}

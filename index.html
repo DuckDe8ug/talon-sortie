@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Talon Sortie</title>
+  <meta name="description" content="Talon Sortie — a vertical shoot 'em up. Twenty sectors, a hangar, and a shield that fails before you do." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23f0a202' d='M8 1 L10.2 6.2 L15.5 6.6 L11.4 10 L12.7 15 L8 12.2 L3.3 15 L4.6 10 L0.5 6.6 L5.8 6.2 Z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="480" height="720" aria-label="Talon Sortie playfield"></canvas>
+    <div id="scanlines" aria-hidden="true"></div>
+    <button id="btn-touch-pause" type="button" aria-label="Pause">II</button>
+    <button id="btn-touch-bomb" type="button">Bomb</button>
+    <div id="overlay">
+      <section id="screen-title" class="panel">
+        <p class="kicker">Vertical assault</p>
+        <div class="mark" aria-hidden="true"></div>
+        <h1>Talon Sortie</h1>
+        <p class="tagline">Twenty sectors, from the basin to the keep. Spend what you shoot down.</p>
+        <button id="btn-start" type="button" class="primary">Scramble</button>
+        <p class="fine" id="progress-line">No sectors cleared.</p>
+        <div id="sector-list" class="sector-list"></div>
+        <ul class="controls">
+          <li><span><kbd>Arrows</kbd> <kbd>WASD</kbd></span> Move</li>
+          <li><span><kbd>Mouse</kbd></span> Stick to the cursor</li>
+          <li><span><kbd>Space</kbd></span> Hold to fire</li>
+          <li><span><kbd>B</kbd> <kbd>Shift</kbd></span> Quake bomb</li>
+          <li><span><kbd>F</kbd></span> Autofire</li>
+          <li><span><kbd>1</kbd>–<kbd>4</kbd></span> Weapon rack</li>
+          <li><span><kbd>Esc</kbd></span> Pause</li>
+          <li><span><kbd>M</kbd></span> Mute</li>
+        </ul>
+        <p class="fine">Shield before hull. Cash on every kill. The hangar opens when the sector boss drops.</p>
+        <p class="fine" id="best-line">No sorties logged yet.</p>
+        <button id="btn-mute" type="button" class="ghost">Sound on</button>
+      </section>
+
+      <section id="screen-pause" class="panel" hidden>
+        <p class="kicker">Hold</p>
+        <h2>The canyon can wait.</h2>
+        <p class="fine">Same keys as the sortie. Esc resumes. Clicking the dark glass does too.</p>
+        <button id="btn-resume" type="button" class="primary">Resume</button>
+        <button id="btn-quit" type="button" class="ghost">Abandon run</button>
+      </section>
+
+      <section id="screen-complete" class="panel" hidden>
+        <p class="kicker" id="complete-kicker">Sector clear</p>
+        <h2 id="complete-title">Dust Channel</h2>
+        <p id="complete-brief"></p>
+        <dl class="stats" id="complete-stats"></dl>
+        <button id="btn-advance" type="button" class="primary">Enter hangar</button>
+      </section>
+
+      <section id="screen-shop" class="panel" hidden></section>
+
+      <section id="screen-over" class="panel" hidden>
+        <p class="kicker">Ship down</p>
+        <h2>The basin keeps the wreck.</h2>
+        <dl class="stats" id="over-stats"></dl>
+        <p class="fine">Retry keeps your cash and your guns. Lives are reissued. Abandoning starts a fresh run.</p>
+        <button id="btn-retry" type="button" class="primary">Retry sector</button>
+        <button id="btn-over-title" type="button" class="ghost">Return to base</button>
+      </section>
+    </div>
+    <div id="boot-error" hidden></div>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+  </div>
+  <noscript>Talon Sortie needs JavaScript. There is no build step — serve this folder and open it.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
